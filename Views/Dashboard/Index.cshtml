@@ -1,0 +1,38 @@
+﻿@using FinanceManagerMVC.Models.ViewModels
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h3>Welcome,@ViewBag.UserEmail</h3>
+<br />
+<h2><p>This is your personal Finance Dashboard</p></h2>
+
+<br />
+<br />
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    <div style="flex: 1; min-width: 200px; padding: 20px; background: #e3f2fd; border-radius: 10px;">
+        <h4>Total Income</h4>
+        <p style="font-size: 24px;">$@Model.TotalIncome</p>
+    </div>
+
+    <div style="flex: 1; min-width: 200px; padding: 20px; background: #ffcdd2; border-radius: 10px;">
+        <h4>Total Expenses</h4>
+        <p style="font-size: 24px;">$@Model.TotalExpense</p>
+    </div>
+
+    <div style="flex: 1; min-width: 200px; padding: 20px; background: #fff9c4; border-radius: 10px;">
+        <h4>Total Savings Goal</h4>
+        <p style="font-size: 24px;">$@Model.TotalSavingsGoal</p>
+    </div>
+
+    <div style="flex: 1; min-width: 200px; padding: 20px; background: #c8e6c9; border-radius: 10px;">
+        <h4>Current Balance</h4>
+        <p style="font-size: 24px;">$@Model.Balance</p>
+    </div>
+</div>
+<div>
+    <canvas id="categoryPieChart" width="400" height="400"></canvas>
+</div>
+
+

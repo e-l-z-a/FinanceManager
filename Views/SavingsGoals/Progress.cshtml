@@ -1,0 +1,25 @@
+﻿@model IEnumerable<FinanceManagerMVC.Models.SavingsGoal>
+@{
+    ViewData["Title"] = "Savings Progress";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Savings Goals Progress</h2>
+
+@foreach (var goal in Model)
+{
+    var percent = goal.TargetAmount == 0 ? 0 : (goal.CurrentAmount / goal.TargetAmount) * 100;
+
+    <div class="card my-3 p-3 shadow-sm">
+        <h4>@goal.GoalName</h4>
+        <p>Target: $@goal.TargetAmount.ToString("N2") | Saved: $@goal.CurrentAmount.ToString("N2")</p>
+        <div class="progress mb-2" style="height: 24px;">
+            <div class="progress-bar bg-success" role="progressbar"
+                 style="width: @percent%;" aria-valuenow="@percent"
+                 aria-valuemin="0" aria-valuemax="100">
+                @percent.ToString("0")%
+            </div>
+        </div>
+        <small>Target Date: @goal.Deadline.ToShortDateString()</small>
+    </div>
+}

@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Reports";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Financial Reports</h2>
+
+<h3>Monthly Summary</h3>
+<canvas id="monthlyChart" width="400" height="200"></canvas>
+
+<h3>Expenses by Category</h3>
+<canvas id="categoryChart" width="400" height="200"></canvas>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const incomeData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.MonthlyIncome));
+        const expenseData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.MonthlyExpenses));
+        const categoryData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.ExpensesByCategory));
+
+        const months = [...new Set([...incomeData.map(i => i.Month), ...expenseData.map(e => e.Month)])];
+        const incomeTotals = months.map(m => incomeData.find(i => i.Month === m)?.Total || 0);
+        const expenseTotals = months.map(m => expenseData.find(e => e.Month === m)?.Total || 0);
+
+        new Chart(document.getElementById("monthlyChart"), {
+            type: "bar",
+            data: {
+                labels: months,
+                datasets: [
+                    {
+                        label: "Income",
+                        backgroundColor: "green",
+                        data: incomeTotals
+                    },
+                    {
+                        label: "Expenses",
+                        backgroundColor: "red",
+                        data: expenseTotals
+                    }
+                ]
+            }
+        });
+
+        new Chart(document.getElementById("categoryChart"), {
+            type: "pie",
+            data: {
+                labels: categoryData.map(c => c.Category),
+                datasets: [{
+                    label:'Expenses by Category',
+                    data: categoryData.map(c => c.Total),
+                    backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#8BC34A', '#FF9800'],
+                    borderWidth:1
+                }]
+            }
+        });
+    </script>
+}
